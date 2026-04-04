@@ -83,5 +83,6 @@ jobs:
 
     steps:
       - name: Trigger Render deploy
+        if: ${{ secrets.RENDER_DEPLOY_HOOK_URL != '' }}
         run: |
           curl -f -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
