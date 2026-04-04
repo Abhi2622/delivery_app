@@ -42,6 +42,13 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  String _displayContact(user) {
+    if (user == null) return '';
+    final email = user.email as String;
+    if (email.isEmpty || email.endsWith('@phone.local')) return user.phone as String;
+    return email;
+  }
+
   Widget _buildUserHeader(BuildContext context, user) {
     return Container(
       width: double.infinity,
@@ -83,7 +90,7 @@ class ProfileScreen extends StatelessWidget {
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.secondary),
           ),
           Text(
-            user?.email ?? 'user@example.com',
+            _displayContact(user),
             style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
           ),
           const SizedBox(height: 10),
