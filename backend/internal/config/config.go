@@ -44,7 +44,7 @@ func Load() (*Config, error) {
 	}
 
 	cfg := &Config{
-		ServerPort:       getEnv("SERVER_PORT", "8080"),
+		ServerPort:       getEnvAny([]string{"PORT", "SERVER_PORT"}, "8080"),
 		AllowedOrigins:   splitEnv("ALLOWED_ORIGINS", "http://localhost:3000"),
 		DBHost:           getEnv("DB_HOST", "localhost"),
 		DBPort:           getEnv("DB_PORT", "5432"),
@@ -92,6 +92,15 @@ func (c *Config) validate() error {
 func getEnv(key, fallback string) string {
 	if v := os.Getenv(key); v != "" {
 		return v
+	}
+	return fallback
+}
+
+func getEnvAny(keys []string, fallback string) string {
+	for _, key := range keys {
+		if v := os.Getenv(key); v != "" {
+			return v
+		}
 	}
 	return fallback
 }
