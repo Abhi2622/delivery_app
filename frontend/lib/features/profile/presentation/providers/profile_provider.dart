@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
 import '../../../home/domain/entities/restaurant.dart';
 import '../../../home/data/models/restaurant_model.dart';
+import '../../../../core/constants/api_constants.dart';
 import '../../domain/entities/address.dart';
+
 
 class ProfileProvider extends ChangeNotifier {
   final Dio _dio;
@@ -84,7 +86,7 @@ class ProfileProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await _dio.put('/users/me', data: {
+      await _dio.put(ApiConstants.profile, data: {
         'name': name,
         'phone': phone,
       });
