@@ -4,6 +4,13 @@ import 'package:provider/provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 
+String _displayContact(user) {
+  if (user == null) return '';
+  final email = user.email as String;
+  if (email.isEmpty || email.endsWith('@phone.local')) return user.phone as String;
+  return email;
+}
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -40,13 +47,6 @@ class ProfileScreen extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _displayContact(user) {
-    if (user == null) return '';
-    final email = user.email as String;
-    if (email.isEmpty || email.endsWith('@phone.local')) return user.phone as String;
-    return email;
   }
 
   Widget _buildUserHeader(BuildContext context, user) {
