@@ -3,7 +3,7 @@ import '../../../../core/constants/api_constants.dart';
 import '../models/restaurant_model.dart';
 
 abstract class RestaurantRemoteDatasource {
-  Future<({List<RestaurantModel> data, int total})> getRestaurants({String search, int? categoryId, int page, int limit});
+  Future<({List<RestaurantModel> data, int total})> getRestaurants({String search, int? categoryId, double? lat, double? lng, int page, int limit});
   Future<RestaurantModel> getRestaurant(int id);
   Future<List<MenuItemModel>> getMenu(int restaurantId);
   Future<List<CategoryModel>> getCategories();
@@ -17,6 +17,8 @@ class RestaurantRemoteDatasourceImpl implements RestaurantRemoteDatasource {
   Future<({List<RestaurantModel> data, int total})> getRestaurants({
     String search = '',
     int? categoryId,
+    double? lat,
+    double? lng,
     int page = 1,
     int limit = 20,
   }) async {
@@ -24,6 +26,8 @@ class RestaurantRemoteDatasourceImpl implements RestaurantRemoteDatasource {
       final response = await _dio.get(ApiConstants.restaurants, queryParameters: {
         if (search.isNotEmpty) 'search': search,
         if (categoryId != null) 'category_id': categoryId,
+        if (lat != null) 'lat': lat,
+        if (lng != null) 'lng': lng,
         'page': page,
         'limit': limit,
       });

@@ -25,6 +25,8 @@ import '../../features/orders/domain/usecases/get_orders_usecase.dart';
 import '../../features/orders/presentation/providers/order_provider.dart';
 
 import '../../features/cart/presentation/providers/cart_provider.dart';
+import '../../features/profile/presentation/providers/profile_provider.dart';
+import '../providers/location_provider.dart';
 
 final sl = GetIt.instance;
 
@@ -56,5 +58,11 @@ Future<void> setupDependencies() async {
   sl.registerFactory(() => OrderProvider(createOrderUsecase: sl(), getOrdersUsecase: sl()));
 
   // Cart
-  sl.registerFactory(() => CartProvider());
+  sl.registerLazySingleton(() => CartProvider());
+
+  // Profile
+  sl.registerLazySingleton(() => ProfileProvider(sl<DioClient>().dio));
+
+  // Location
+  sl.registerLazySingleton(() => LocationProvider());
 }

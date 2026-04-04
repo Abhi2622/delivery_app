@@ -19,7 +19,9 @@ class Restaurant {
     required this.rating,
     required this.imageUrl,
     required this.isOpen,
+    this.distance,
   });
+  final double? distance;
 }
 
 class MenuItem {

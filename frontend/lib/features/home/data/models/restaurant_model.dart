@@ -18,6 +18,7 @@ class RestaurantModel extends Restaurant {
     required super.rating,
     required super.imageUrl,
     required super.isOpen,
+    super.distance,
   });
 
   factory RestaurantModel.fromJson(Map<String, dynamic> j) => RestaurantModel(
@@ -27,6 +28,7 @@ class RestaurantModel extends Restaurant {
         rating: (j['rating'] as num).toDouble(),
         imageUrl: (j['image_url'] ?? '') as String,
         isOpen: (j['is_open'] ?? true) as bool,
+        distance: j['distance'] != null ? (j['distance'] as num).toDouble() : null,
       );
 }
 

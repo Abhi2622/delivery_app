@@ -14,10 +14,13 @@ type UserRepository interface {
 
 // RestaurantRepository defines persistence operations for restaurants.
 type RestaurantRepository interface {
-	FindAll(search string, categoryID uint, page, limit int) ([]Restaurant, int64, error)
+	FindAll(search string, categoryID uint, lat, lng float64, page, limit int) ([]Restaurant, int64, error)
 	FindByID(id uint) (*Restaurant, error)
 	GetMenuItems(restaurantID uint) ([]MenuItem, error)
 	GetCategories() ([]Category, error)
+	ToggleFavorite(userID, restaurantID uint) error
+	IsFavorite(userID, restaurantID uint) (bool, error)
+	GetFavorites(userID uint) ([]Restaurant, error)
 }
 
 // OrderRepository defines persistence operations for orders.

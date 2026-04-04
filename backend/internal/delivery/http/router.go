@@ -65,6 +65,9 @@ func NewRouter(
 			users.GET("/addresses", userHandler.GetAddresses)
 			users.POST("/addresses", userHandler.AddAddress)
 			users.DELETE("/addresses/:id", userHandler.DeleteAddress)
+			users.GET("/favorites", restaurantHandler.GetFavorites)
+			users.GET("/favorites/:id", restaurantHandler.IsFavorite)
+			users.POST("/favorites/:id", restaurantHandler.ToggleFavorite)
 		}
 
 

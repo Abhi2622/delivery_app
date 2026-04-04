@@ -16,6 +16,7 @@ type Restaurant struct {
 	Lat        float64  `json:"lat"`
 	Lng        float64  `json:"lng"`
 	IsOpen     bool     `json:"is_open"`
+	Distance   float64  `json:"distance"`
 }
 
 type MenuItem struct {

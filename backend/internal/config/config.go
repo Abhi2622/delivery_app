@@ -19,6 +19,7 @@ type Config struct {
 	RedisHost        string
 	RedisPort        string
 	RedisPassword    string
+	RedisTLS         bool
 	JWTSecret          string
 	JWTRefreshSecret   string
 	JWTAccessExpiry    time.Duration
@@ -52,6 +53,7 @@ func Load() (*Config, error) {
 		RedisHost:        getEnv("REDIS_HOST", "localhost"),
 		RedisPort:        getEnv("REDIS_PORT", "6379"),
 		RedisPassword:    getEnv("REDIS_PASSWORD", ""),
+		RedisTLS:         getEnv("REDIS_TLS", "false") == "true",
 		JWTSecret:         requireEnv("JWT_SECRET"),
 		JWTRefreshSecret:  requireEnv("JWT_REFRESH_SECRET"),
 		JWTAccessExpiry:   accessExpiry,

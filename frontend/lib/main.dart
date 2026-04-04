@@ -10,6 +10,9 @@ import 'features/auth/presentation/providers/auth_provider.dart';
 import 'features/home/presentation/providers/home_provider.dart';
 import 'features/cart/presentation/providers/cart_provider.dart';
 import 'features/orders/presentation/providers/order_provider.dart';
+import 'core/theme/app_theme.dart';
+import 'core/providers/location_provider.dart';
+import 'features/profile/presentation/providers/profile_provider.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -40,17 +43,13 @@ class DeliveryApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => sl<HomeProvider>()),
         ChangeNotifierProvider(create: (_) => sl<CartProvider>()),
         ChangeNotifierProvider(create: (_) => sl<OrderProvider>()),
+        ChangeNotifierProvider(create: (_) => sl<LocationProvider>()),
+        ChangeNotifierProvider(create: (_) => sl<ProfileProvider>()),
       ],
       child: MaterialApp.router(
         title: 'Delivery App',
         debugShowCheckedModeBanner: AppEnv.showDebugBanner,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFFFF6B35),
-            primary: const Color(0xFFFF6B35),
-          ),
-          useMaterial3: true,
-        ),
+        theme: AppTheme.light,
         routerConfig: appRouter,
       ),
     );

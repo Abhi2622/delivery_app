@@ -47,7 +47,8 @@ type RestaurantModel struct {
 	ImageURL   string
 	Lat        float64
 	Lng        float64
-	IsOpen     bool `gorm:"default:true"`
+	IsOpen     bool    `gorm:"default:true"`
+	Distance   float64 `gorm:"->"`
 }
 
 func (RestaurantModel) TableName() string { return "restaurants" }
@@ -97,3 +98,11 @@ type OrderTrackingModel struct {
 }
 
 func (OrderTrackingModel) TableName() string { return "order_tracking" }
+
+type FavoriteModel struct {
+	UserID       uint           `gorm:"primaryKey;autoIncrement:false"`
+	RestaurantID uint           `gorm:"primaryKey;autoIncrement:false"`
+	Restaurant   RestaurantModel `gorm:"foreignKey:RestaurantID"`
+}
+
+func (FavoriteModel) TableName() string { return "favorites" }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../providers/auth_provider.dart';
 
 class OtpScreen extends StatefulWidget {
@@ -33,12 +34,13 @@ class _OtpScreenState extends State<OtpScreen> {
     final theme = Theme.of(context);
 
     final defaultPinTheme = PinTheme(
-      width: 52,
-      height: 56,
-      textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+      width: 50,
+      height: 60,
+      textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.secondary),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey[300]!),
-        borderRadius: BorderRadius.circular(12),
+        color: const Color(0xFFF3F4F6),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.transparent),
       ),
     );
 
@@ -47,7 +49,10 @@ class _OtpScreenState extends State<OtpScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: BackButton(color: const Color(0xFF1A1A2E), onPressed: () => context.go('/login')),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.secondary, size: 20),
+          onPressed: () => context.go('/login'),
+        ),
       ),
       body: SafeArea(
         child: Padding(
@@ -55,20 +60,21 @@ class _OtpScreenState extends State<OtpScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 16),
-              Text(
+              const SizedBox(height: 20),
+              const Text(
                 'Verify OTP',
-                style: theme.textTheme.headlineMedium?.copyWith(
+                style: TextStyle(
+                  fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF1A1A2E),
+                  color: AppColors.secondary,
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                'Enter the 6-digit code sent to your phone',
-                style: theme.textTheme.bodyLarge?.copyWith(color: Colors.grey[600]),
+              const Text(
+                'We sent a verification code to your phone. Please enter it below.',
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 50),
               Center(
                 child: Pinput(
                   controller: _pinController,
@@ -77,19 +83,22 @@ class _OtpScreenState extends State<OtpScreen> {
                   defaultPinTheme: defaultPinTheme,
                   focusedPinTheme: defaultPinTheme.copyWith(
                     decoration: defaultPinTheme.decoration!.copyWith(
-                      border: Border.all(color: theme.colorScheme.primary, width: 2),
+                      color: Colors.white,
+                      border: Border.all(color: AppColors.primary, width: 2),
+                      boxShadow: [
+                        BoxShadow(color: AppColors.primary.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 4)),
+                      ],
                     ),
                   ),
                   errorPinTheme: defaultPinTheme.copyWith(
                     decoration: defaultPinTheme.decoration!.copyWith(
-                      border: Border.all(color: Colors.red),
+                      border: Border.all(color: AppColors.error),
                     ),
                   ),
                   onCompleted: (_) => _handleVerify(),
                 ),
               ),
-              const SizedBox(height: 32),
-              // Error message
+              const SizedBox(height: 40),
               Consumer<AuthProvider>(
                 builder: (_, auth, __) {
                   if (auth.status != AuthStatus.error || auth.errorMessage == null) {
@@ -97,51 +106,47 @@ class _OtpScreenState extends State<OtpScreen> {
                   }
                   return Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(12),
-                    margin: const EdgeInsets.only(bottom: 16),
+                    padding: const EdgeInsets.all(16),
+                    margin: const EdgeInsets.only(bottom: 24),
                     decoration: BoxDecoration(
-                      color: Colors.red[50],
-                      borderRadius: BorderRadius.circular(8),
+                      color: AppColors.error.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Text(auth.errorMessage!, style: const TextStyle(color: Colors.red)),
+                    child: Text(
+                      auth.errorMessage!,
+                      style: const TextStyle(color: AppColors.error, fontWeight: FontWeight.w500),
+                      textAlign: TextAlign.center,
+                    ),
                   );
                 },
               ),
               Consumer<AuthProvider>(
-                builder: (_, auth, __) => SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: ElevatedButton(
-                    onPressed: auth.status == AuthStatus.loading ? null : _handleVerify,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: theme.colorScheme.primary,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      elevation: 0,
-                    ),
-                    child: auth.status == AuthStatus.loading
-                        ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5),
-                          )
-                        : const Text('Verify', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                builder: (_, auth, __) => ElevatedButton(
+                  onPressed: auth.status == AuthStatus.loading ? null : _handleVerify,
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 18),
+                    shadowColor: AppColors.primary.withOpacity(0.4),
+                    elevation: 6,
                   ),
+                  child: auth.status == AuthStatus.loading
+                      ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5))
+                      : const Text('Verify Account', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 ),
               ),
-              const SizedBox(height: 24),
-              // Resend OTP
+              const SizedBox(height: 32),
               Center(
-                child: Consumer<AuthProvider>(
-                  builder: (_, auth, __) => TextButton(
-                    onPressed: auth.status == AuthStatus.loading
-                        ? null
-                        : () => context.go('/login'),
-                    child: Text(
-                      'Resend OTP',
-                      style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w600),
+                child: Column(
+                  children: [
+                    const Text("Didn't receive the code?", style: TextStyle(color: AppColors.textSecondary, fontSize: 16)),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => context.go('/login'),
+                      child: const Text(
+                        'Resend Code',
+                        style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 16),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ],

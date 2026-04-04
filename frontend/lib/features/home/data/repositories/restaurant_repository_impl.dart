@@ -10,10 +10,12 @@ class RestaurantRepositoryImpl implements RestaurantRepository {
   Future<({List<Restaurant> data, int total})> getRestaurants({
     String search = '',
     int? categoryId,
+    double? lat,
+    double? lng,
     int page = 1,
     int limit = 20,
   }) async {
-    final result = await _remote.getRestaurants(search: search, categoryId: categoryId, page: page, limit: limit);
+    final result = await _remote.getRestaurants(search: search, categoryId: categoryId, lat: lat, lng: lng, page: page, limit: limit);
     return (data: result.data, total: result.total);
   }
 

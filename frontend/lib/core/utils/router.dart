@@ -10,6 +10,10 @@ import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/orders/presentation/screens/orders_screen.dart';
 import '../../features/cart/presentation/screens/cart_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/profile/presentation/screens/address_management_screen.dart';
+import '../../features/profile/presentation/screens/edit_profile_screen.dart';
+import '../../features/profile/presentation/screens/favorites_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/login',
@@ -36,6 +40,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(path: '/home', builder: (_, __) => const HomeScreen()),
     GoRoute(path: '/orders', builder: (_, __) => const OrdersScreen()),
     GoRoute(path: '/cart', builder: (_, __) => const CartScreen()),
+    GoRoute(path: '/profile', builder: (_, __) => const ProfileScreen()),
+    GoRoute(path: '/addresses', builder: (_, __) => const AddressManagementScreen()),
+    GoRoute(path: '/edit-profile', builder: (_, __) => const EditProfileScreen()),
+    GoRoute(path: '/favorites', builder: (_, __) => const FavoritesScreen()),
   ],
   errorBuilder: (_, state) => Scaffold(
     body: Center(child: Text('Page not found: ${state.error}')),

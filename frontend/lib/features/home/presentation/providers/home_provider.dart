@@ -16,6 +16,8 @@ class HomeProvider extends ChangeNotifier {
   List<Category> _categories = [];
   int _selectedCategoryId = 0;
   String _searchQuery = '';
+  double? _lat;
+  double? _lng;
   String? _error;
 
   HomeStatus get status => _status;
@@ -24,12 +26,14 @@ class HomeProvider extends ChangeNotifier {
   int get selectedCategoryId => _selectedCategoryId;
   String? get error => _error;
 
-  Future<void> loadInitial() async {
+  Future<void> loadInitial({double? lat, double? lng}) async {
     _status = HomeStatus.loading;
     notifyListeners();
+    _lat = lat;
+    _lng = lng;
     try {
       final results = await Future.wait([
-        getRestaurantsUsecase(),
+        getRestaurantsUsecase(lat: _lat, lng: _lng),
         getCategoriesUsecase(),
       ]);
       _restaurants = (results[0] as ({List<Restaurant> data, int total})).data;
@@ -44,21 +48,23 @@ class HomeProvider extends ChangeNotifier {
 
   Future<void> search(String query) async {
     _searchQuery = query;
-    await _fetchRestaurants();
+    await _fetchRestaurants(lat: _lat, lng: _lng);
   }
 
   Future<void> selectCategory(int categoryId) async {
     _selectedCategoryId = categoryId == _selectedCategoryId ? 0 : categoryId;
-    await _fetchRestaurants();
+    await _fetchRestaurants(lat: _lat, lng: _lng);
   }
 
-  Future<void> _fetchRestaurants() async {
+  Future<void> _fetchRestaurants({double? lat, double? lng}) async {
     _status = HomeStatus.loading;
     notifyListeners();
     try {
       final result = await getRestaurantsUsecase(
         search: _searchQuery,
         categoryId: _selectedCategoryId > 0 ? _selectedCategoryId : null,
+        lat: lat,
+        lng: lng,
       );
       _restaurants = result.data;
       _status = HomeStatus.loaded;
