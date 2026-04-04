@@ -34,9 +34,11 @@ class RestaurantRemoteDatasourceImpl implements RestaurantRemoteDatasource {
       final list = (response.data['data'] as List).map((e) => RestaurantModel.fromJson(e)).toList();
       return (data: list, total: response.data['total'] as int);
     } on DioException catch (e) {
+      // ignore: avoid_print
       print('[getRestaurants] DioException: ${e.type} | status: ${e.response?.statusCode} | message: ${e.message} | url: ${e.requestOptions.uri} | response: ${e.response?.data}');
       rethrow;
     } catch (e) {
+      // ignore: avoid_print
       print('[getRestaurants] Unexpected error: $e');
       rethrow;
     }
@@ -48,9 +50,11 @@ class RestaurantRemoteDatasourceImpl implements RestaurantRemoteDatasource {
       final response = await _dio.get('${ApiConstants.restaurants}/$id');
       return RestaurantModel.fromJson(response.data);
     } on DioException catch (e) {
+      // ignore: avoid_print
       print('[getRestaurant] DioException: ${e.type} | status: ${e.response?.statusCode} | message: ${e.message} | url: ${e.requestOptions.uri} | response: ${e.response?.data}');
       rethrow;
     } catch (e) {
+      // ignore: avoid_print
       print('[getRestaurant] Unexpected error: $e');
       rethrow;
     }
@@ -62,9 +66,11 @@ class RestaurantRemoteDatasourceImpl implements RestaurantRemoteDatasource {
       final response = await _dio.get('${ApiConstants.restaurants}/$restaurantId/menu');
       return (response.data['items'] as List).map((e) => MenuItemModel.fromJson(e)).toList();
     } on DioException catch (e) {
+      // ignore: avoid_print
       print('[getMenu] DioException: ${e.type} | status: ${e.response?.statusCode} | message: ${e.message} | url: ${e.requestOptions.uri} | response: ${e.response?.data}');
       rethrow;
     } catch (e) {
+      // ignore: avoid_print
       print('[getMenu] Unexpected error: $e');
       rethrow;
     }

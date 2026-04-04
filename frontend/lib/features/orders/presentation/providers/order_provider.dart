@@ -59,7 +59,7 @@ class OrderProvider extends ChangeNotifier {
     notifyListeners();
     try {
       final dio = sl<DioClient>().dio;
-      final response = await dio.post('/payments/verify-and-place', data: {
+      await dio.post('/payments/verify-and-place', data: {
         'razorpay_order_id': razorpayOrderId,
         'razorpay_payment_id': razorpayPaymentId,
         'razorpay_signature': razorpaySignature,

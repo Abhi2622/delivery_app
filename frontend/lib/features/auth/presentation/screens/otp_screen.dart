@@ -31,7 +31,6 @@ class _OtpScreenState extends State<OtpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
 
     final defaultPinTheme = PinTheme(
       width: 50,

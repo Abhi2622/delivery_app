@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:dio/dio.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../home/domain/entities/restaurant.dart';
 import '../../../home/data/models/restaurant_model.dart';
 import '../../domain/entities/address.dart';

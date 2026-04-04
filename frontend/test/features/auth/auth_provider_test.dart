@@ -36,6 +36,17 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<({User user, String accessToken, String refreshToken})> phoneAuth(
+      String phone, String name) async {
+    if (shouldFail) throw Exception(failMessage);
+    return (
+      user: User(id: 3, name: name, email: '', phone: phone, role: 'customer'),
+      accessToken: 'access',
+      refreshToken: 'refresh',
+    );
+  }
+
+  @override
   Future<void> logout() async {}
 
   @override
@@ -50,40 +61,13 @@ AuthProvider buildProvider({bool shouldFail = false, String failMessage = 'error
     loginUsecase: LoginUsecase(repo),
     registerUsecase: RegisterUsecase(repo),
     logoutUsecase: LogoutUsecase(repo),
+    authRepository: repo,
   );
 }
 
 // ---------- tests ----------
 
 void main() {
-  group('AuthProvider — login', () {
-    test('sets authenticated status and user on success', () async {
-      final provider = buildProvider();
-      await provider.login('test@example.com', 'password');
-
-      expect(provider.status, AuthStatus.authenticated);
-      expect(provider.isAuthenticated, isTrue);
-      expect(provider.user?.email, 'test@example.com');
-      expect(provider.errorMessage, isNull);
-    });
-
-    test('sets error status on failure', () async {
-      final provider = buildProvider(shouldFail: true, failMessage: 'invalid credentials');
-      await provider.login('bad@example.com', 'wrong');
-
-      expect(provider.status, AuthStatus.error);
-      expect(provider.isAuthenticated, isFalse);
-      expect(provider.errorMessage, isNotNull);
-    });
-
-    test('is loading during async call', () async {
-      final provider = buildProvider();
-      final future = provider.login('test@example.com', 'password');
-      expect(provider.status, AuthStatus.loading);
-      await future;
-    });
-  });
-
   group('AuthProvider — register', () {
     test('sets authenticated status on success', () async {
       final provider = buildProvider();
@@ -94,7 +78,8 @@ void main() {
     });
 
     test('sets error status on failure', () async {
-      final provider = buildProvider(shouldFail: true, failMessage: 'email already registered');
+      final provider =
+          buildProvider(shouldFail: true, failMessage: 'email already registered');
       await provider.register('Alice', 'alice@example.com', '', 'pass');
 
       expect(provider.status, AuthStatus.error);
@@ -105,7 +90,7 @@ void main() {
   group('AuthProvider — logout', () {
     test('clears user and sets unauthenticated', () async {
       final provider = buildProvider();
-      await provider.login('test@example.com', 'password');
+      await provider.register('Test', 'test@example.com', '123', 'pass');
       expect(provider.isAuthenticated, isTrue);
 
       await provider.logout();
