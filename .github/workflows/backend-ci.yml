@@ -83,6 +83,11 @@ jobs:
 
     steps:
       - name: Trigger Render deploy
-        if: ${{ secrets.RENDER_DEPLOY_HOOK_URL != '' }}
+        env:
+          HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
-          curl -f -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+          if [ -n "$HOOK_URL" ]; then
+            curl -f -X POST "$HOOK_URL"
+          else
+            echo "No deploy hook configured, skipping."
+          fi
