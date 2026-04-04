@@ -16,6 +16,7 @@ type Config struct {
 	DBUser           string
 	DBPassword       string
 	DBName           string
+	DBSSLMode        string
 	RedisHost        string
 	RedisPort        string
 	RedisPassword    string
@@ -50,6 +51,7 @@ func Load() (*Config, error) {
 		DBUser:           getEnv("DB_USER", "delivery_user"),
 		DBPassword:       requireEnv("DB_PASSWORD"),
 		DBName:           getEnv("DB_NAME", "delivery_db"),
+		DBSSLMode:        getEnv("DB_SSLMODE", "disable"),
 		RedisHost:        getEnv("REDIS_HOST", "localhost"),
 		RedisPort:        getEnv("REDIS_PORT", "6379"),
 		RedisPassword:    getEnv("REDIS_PASSWORD", ""),
