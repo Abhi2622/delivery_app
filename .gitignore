@@ -1,0 +1,20 @@
+# Environment files — commit dev.json only, never staging/prod
+frontend/env/staging.json
+frontend/env/prod.json
+
+# Backend secrets
+backend/.env
+backend/.env.docker
+
+# Go
+backend/bin/
+
+# Flutter
+frontend/.dart_tool/
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/coverage/
+
+# macOS
+.DS_Store

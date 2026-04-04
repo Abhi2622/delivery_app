@@ -1,0 +1,34 @@
+name: delivery_app
+description: A delivery application frontend.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  provider: ^6.1.2
+  dio: ^5.7.0
+  flutter_secure_storage: ^9.2.2
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  get_it: ^8.0.3
+  go_router: ^14.6.2
+  shared_preferences: ^2.3.3
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  pinput: ^5.0.0
+  razorpay_flutter: ^1.3.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.11
+
+flutter:
+  uses-material-design: true

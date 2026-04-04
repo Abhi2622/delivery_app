@@ -1,0 +1,29 @@
+{
+    "project_info": {
+        "project_number": "477672333338",
+        "project_id": "deliveryapp-fdb9b",
+        "storage_bucket": "deliveryapp-fdb9b.firebasestorage.app"
+    },
+    "client": [
+        {
+            "client_info": {
+                "mobilesdk_app_id": "1:477672333338:android:f152fec03ecd4effe571a3",
+                "android_client_info": {
+                    "package_name": "com.example.frontend"
+                }
+            },
+            "oauth_client": [],
+            "api_key": [
+                {
+                    "current_key": "AIzaSyCYxR2NjN6UKSEFqlAse51gf0JSAhgI1Zw"
+                }
+            ],
+            "services": {
+                "appinvite_service": {
+                    "other_platform_oauth_client": []
+                }
+            }
+        }
+    ],
+    "configuration_version": "1"
+}
