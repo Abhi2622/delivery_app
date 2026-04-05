@@ -127,7 +127,6 @@ class ProfileScreen extends StatelessWidget {
           _ProfileListTile(icon: Icons.person_outline_rounded, title: 'Personal Info', onTap: () => context.push('/edit-profile')),
           _ProfileListTile(icon: Icons.location_on_outlined, title: 'Manage Addresses', onTap: () => context.push('/addresses')),
           _ProfileListTile(icon: Icons.receipt_long_outlined, title: 'Order History', onTap: () => context.push('/orders')),
-          _ProfileListTile(icon: Icons.payment_outlined, title: 'Payment Methods', onTap: () {}),
         ],
       ),
     );
@@ -144,7 +143,6 @@ class ProfileScreen extends StatelessWidget {
       child: Column(
         children: [
           _ProfileListTile(icon: Icons.notifications_none_rounded, title: 'Notifications', onTap: () {}),
-          _ProfileListTile(icon: Icons.favorite_border_rounded, title: 'Favorites', onTap: () => context.push('/favorites')),
           _ProfileListTile(icon: Icons.help_outline_rounded, title: 'Support & Help', onTap: () {}),
         ],
       ),
