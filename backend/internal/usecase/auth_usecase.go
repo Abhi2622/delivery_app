@@ -7,6 +7,7 @@ import (
 	"delivery_app/backend/internal/domain"
 	"delivery_app/backend/pkg/hash"
 	"delivery_app/backend/pkg/jwt"
+	"gorm.io/gorm"
 )
 
 type AuthUsecase struct {
@@ -113,7 +114,10 @@ func (u *AuthUsecase) Refresh(refreshToken string) (*AuthOutput, error) {
 // PhoneAuth finds or creates a user by phone number (used after Firebase phone auth).
 func (u *AuthUsecase) PhoneAuth(phone, name string) (*AuthOutput, error) {
 	user, err := u.userRepo.FindByPhone(phone)
-	if err != nil {
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		// User doesn't exist — create one
 		user = &domain.User{
 			Name:  name,
